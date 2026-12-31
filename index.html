@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#161524"><meta name="apple-mobile-web-app-capable" content="yes"><title>RIFTBOUND</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#161524"><meta name="apple-mobile-web-app-capable" content="yes"><title>RIFTBOUND</title><link rel="stylesheet" href="style.css?v=020">
 </head>
 <body>
 <main id="game">
   <canvas id="view" aria-label="Трёхмерный мир RIFTBOUND"></canvas>
   <div id="shade"></div>
   <section id="menu" class="screen">
-    <div class="menu-panel"><div class="studio">OBSIDIAN SOFTWARE WORKS</div><div class="sigil"><span></span></div><h1>RIFT<span>BOUND</span></h1><p class="tagline">Мир за гранью привычного</p><div class="menu-actions"><button id="start" class="primary">В мир</button><button id="newWorld">Новый мир</button><button id="settings">Настройки</button></div><div class="version">0.1.0 · ПРОТОТИП</div></div>
+    <div class="menu-panel"><div class="studio">OBSIDIAN SOFTWARE WORKS</div><div class="sigil"><span></span></div><h1>RIFT<span>BOUND</span></h1><p class="tagline">Мир за гранью привычного</p><div class="menu-actions"><button id="start" class="primary">Войти в мир</button><button id="newWorld">Новый мир</button><button id="settings">Настройки</button></div><div class="version">0.2.0 · ВИЗУАЛЬНОЕ ОБНОВЛЕНИЕ</div></div>
   </section>
   <section id="settingsPanel" class="screen hidden"><div class="dialog"><h2>Настройки</h2><label>Чувствительность <output id="sensValue">100%</output><input id="sensitivity" type="range" min="50" max="180" value="100"></label><label>Качество <select id="quality"><option value="0.7">Экономное</option><option value="1" selected>Стандартное</option><option value="1.5">Высокое</option></select></label><button id="settingsBack" class="primary">Назад</button></div></section>
   <section id="confirmPanel" class="screen hidden"><div class="dialog"><h2>Новый мир?</h2><p>Текущий мир и постройки будут удалены.</p><button id="confirmNew" class="primary">Создать новый мир</button><button id="cancelNew">Отмена</button></div></section>
@@ -17,10 +17,10 @@
     <div class="top-right"><button id="bag" class="square" aria-label="Рюкзак">▥</button><button id="pause" class="square" aria-label="Пауза">Ⅱ</button></div>
     <div id="reticle"></div><div id="targetName"></div><div id="notice" role="status"></div>
     <div id="joystick" aria-label="Движение"><div id="stick"></div></div>
-    <div class="actions"><button id="jump" class="action" aria-label="Прыжок">↑<small>Прыжок</small></button><button id="mine" class="action" aria-label="Добыть">◇<small>Добыть</small></button><button id="place" class="action" aria-label="Поставить">＋<small>Поставить</small></button></div>
+    <div class="actions"><button id="jump" class="action" aria-label="Прыжок">↑<small>Прыжок</small></button><button id="mine" class="action" aria-label="Добыть">⛏<small>Добыть</small></button><button id="place" class="action" aria-label="Поставить">＋<small>Поставить</small></button></div>
     <div id="hotbar" aria-label="Выбор материала"></div>
     <div id="tip">Свайп справа — обзор · слева — движение</div>
   </div>
   <section id="inventoryPanel" class="screen hidden"><div class="dialog inventory"><div class="dialog-head"><h2>Рюкзак</h2><button id="closeBag" class="square">×</button></div><div id="items"></div><button id="eat">Съесть ягоды</button><p class="muted">Выбирай материал, чтобы строить.</p></div></section>
   <div id="rotate">Поверни телефон горизонтально</div><div id="error" class="hidden"></div>
-</main><script src="game.js" defer></script></body></html>
+</main><script src="game.js?v=020" defer></script></body></html>
