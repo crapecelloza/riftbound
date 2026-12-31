@@ -1,26 +1,157 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#161524"><meta name="apple-mobile-web-app-capable" content="yes"><title>RIFTBOUND</title><link rel="stylesheet" href="style.css?v=020">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141620">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>RIFTBOUND</title>
+  <link rel="stylesheet" href="style.css?v=030">
 </head>
 <body>
 <main id="game">
   <canvas id="view" aria-label="Трёхмерный мир RIFTBOUND"></canvas>
   <div id="shade"></div>
-  <section id="menu" class="screen">
-    <div class="menu-panel"><div class="studio">OBSIDIAN SOFTWARE WORKS</div><div class="sigil"><span></span></div><h1>RIFT<span>BOUND</span></h1><p class="tagline">Мир за гранью привычного</p><div class="menu-actions"><button id="start" class="primary">Войти в мир</button><button id="newWorld">Новый мир</button><button id="settings">Настройки</button></div><div class="version">0.2.0 · ВИЗУАЛЬНОЕ ОБНОВЛЕНИЕ</div></div>
+
+  <section id="menu" class="screen" aria-label="Главное меню">
+    <div class="menu-panel">
+      <div class="identity">
+        <svg class="sigil" viewBox="0 0 170 76" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1">
+            <path d="M66 21a25 25 0 0 0 0 34m38 0a25 25 0 0 0 0-34M71 17a25 25 0 0 1 5-2m23 2a25 25 0 0 0-5-2M71 59l5 2m23-2-5 2"/>
+            <path opacity=".55" d="M8 38h43m68 0h43M85 2 62 38l23 36 23-36z"/>
+            <path d="m51 38 3-3 3 3-3 3zm62 0 3-3 3 3-3 3z"/>
+          </g>
+          <path fill="#f3d9ac" d="m87 5-5 17-11 18 13-5-2 7-15 3 2-10z"/>
+          <path fill="#d9c2ff" d="m84 71 5-18 10-17-13 4 2-6 15-4-2 11z"/>
+          <path fill="#f1e4ff" d="m90 19-4 14-1 6-7 12 4-15-6 2z"/>
+        </svg>
+        <h1 aria-label="RIFTBOUND">
+          <svg class="wordmark" viewBox="0 0 454 57" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <path d="M0 5h24c11 0 18 5 18 13 0 7-5 12-13 14l14 16 6 3H36L20 33h-6v15l6 3H0l6-3V8zm14 3v22h8c8 0 11-5 11-12 0-6-4-10-11-10z"/>
+            <path d="M52 5h21l-6 3v40l6 3H52l6-3V8zM80 5h38v10l-5-7H94v18h14l4-5v13l-4-5H94v19l7 3H80l6-3V8zM125 5h45v11l-5-8h-13v40l6 3h-21l6-3V8h-13l-5 8z"/>
+            <path d="M177 5h23c12 0 18 4 18 11 0 6-4 10-11 11 9 1 14 5 14 12 0 8-7 12-18 12h-26l6-3V8zm14 3v18h7c8 0 11-4 11-10 0-5-4-8-10-8zm0 21v19h10c7 0 11-3 11-10 0-6-5-9-13-9z"/>
+            <path d="M253 4c15 0 26 10 26 24s-11 24-26 24-26-10-26-24 11-24 26-24zm0 3c-11 0-17 9-17 21s6 21 17 21 17-9 17-21-6-21-17-21z"/>
+            <path fill="#e5ceff" d="m256 0-2 21 6 5-10 31 2-22-6-4z"/>
+            <path d="M284 5h21l-6 3v25c0 11 6 15 14 15 10 0 15-6 15-16V8l-6-3h16l-6 3v24c0 14-7 20-21 20-12 0-21-5-21-19V8zM344 5h12l34 34V8l-6-3h16l-6 3v45h-1l-39-39v34l6 3h-16l6-3V8z"/>
+            <path d="M405 5h20c19 0 29 9 29 23 0 15-11 23-29 23h-20l6-3V8zm14 3v40h6c13 0 20-7 20-20 0-14-7-20-20-20z"/>
+          </svg>
+        </h1>
+        <p id="tagline" class="tagline">Мир за гранью привычного</p>
+      </div>
+      <div class="menu-actions">
+        <button id="start" class="primary">Начать игру</button>
+        <button id="newWorld">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 19 9 6l5.5 9 2.8-4 5.2 8H1.5ZM6.5 10.5l2.2 1.7 2.5-2.5M18 1.5v6M15 4.5h6"/></svg>
+          Новый мир
+        </button>
+        <button id="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h4m4 0h10M3 12h11m4 0h3M3 18.5h6m4 0h8"/><circle cx="9" cy="5.5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18.5" r="2"/></svg>
+          Настройки
+        </button>
+      </div>
+    </div>
+    <footer><span class="studio">Obsidian Software Works</span><a id="slotLink" href="?world=valley">В Долину разлома</a><span class="version">v0.3.0</span></footer>
   </section>
-  <section id="settingsPanel" class="screen hidden"><div class="dialog"><h2>Настройки</h2><label>Чувствительность <output id="sensValue">100%</output><input id="sensitivity" type="range" min="50" max="180" value="100"></label><label>Качество <select id="quality"><option value="0.7">Экономное</option><option value="1" selected>Стандартное</option><option value="1.5">Высокое</option></select></label><button id="settingsBack" class="primary">Назад</button></div></section>
-  <section id="confirmPanel" class="screen hidden"><div class="dialog"><h2>Новый мир?</h2><p>Текущий мир и постройки будут удалены.</p><button id="confirmNew" class="primary">Создать новый мир</button><button id="cancelNew">Отмена</button></div></section>
+
+  <section id="settingsPanel" class="screen hidden" aria-labelledby="settingsTitle">
+    <div class="dialog">
+      <h2 id="settingsTitle">Настройки</h2>
+      <label for="sensitivity">Чувствительность камеры <output id="sensValue" for="sensitivity">100%</output></label>
+      <input id="sensitivity" type="range" min="50" max="180" value="100">
+      <label class="quality-row">Качество графики
+        <select id="quality">
+          <option value="0.7">Экономное</option>
+          <option value="1" selected>Стандартное</option>
+          <option value="1.5">Высокое</option>
+        </select>
+      </label>
+      <label class="fps-setting"><input type="checkbox" id="showFps"><span>Показывать FPS</span></label>
+      <button id="settingsBack" class="primary">Готово</button>
+    </div>
+  </section>
+
+  <section id="confirmPanel" class="screen hidden" aria-labelledby="confirmTitle">
+    <div class="dialog">
+      <h2 id="confirmTitle">Создать новый мир?</h2>
+      <p id="confirmHelp">Постройки в основном мире будут удалены. Долина разлома сохранится.</p>
+      <div class="confirm-actions">
+        <button id="cancelNew" class="primary">Отмена</button>
+        <button id="confirmNew">Заменить мир</button>
+      </div>
+    </div>
+  </section>
+
   <div id="hud" class="hidden">
-    <div class="top-left"><div class="world-label"><span class="tiny-rift"></span><span id="biome">Тихие земли</span></div><div id="bars"><div class="meter"><span>ЗДОРОВЬЕ</span><i><b id="health"></b></i></div><div class="meter hunger"><span>СЫТОСТЬ</span><i><b id="food"></b></i></div></div></div>
-    <div class="top-right"><button id="bag" class="square" aria-label="Рюкзак">▥</button><button id="pause" class="square" aria-label="Пауза">Ⅱ</button></div>
-    <div id="reticle"></div><div id="targetName"></div><div id="notice" role="status"></div>
+    <div class="top-left">
+      <div class="world-label">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 10.6 4l5.8 10.5 2-3.5L23 19H2zM7 10.5l3 2 3.3-3.7"/></svg>
+        <span id="biome">Тихие земли</span><span id="fps"></span>
+      </div>
+      <div id="bars">
+        <div class="meter" aria-label="Здоровье">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21 3.4 12A5.9 5.9 0 0 1 12 4a5.9 5.9 0 0 1 8.6 8z"/></svg>
+          <i><b id="health"></b></i>
+        </div>
+        <div class="meter hunger" aria-label="Сытость">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7c3.5-2 10.2.1 9 6-1.6 8-6 10-9 7.8C9 23 4.6 21 3 13 1.8 7.1 8.5 5 12 7zm.5-2C13 2 15 .5 19 1c-.9 3.2-3.4 4.4-6.5 4zm-2 .4L7 1.5h2.5l2.2 3.9z"/></svg>
+          <i><b id="food"></b></i>
+        </div>
+      </div>
+    </div>
+    <div class="top-right">
+      <button id="bag" class="square" aria-label="Рюкзак">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19v-8a7.5 7.5 0 0 1 15 0v8c0 1.2-.8 2-2 2h-11c-1.2 0-2-.8-2-2zM9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8 21v-6a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 15v6M9.5 9.5h5M12 14v1.5M2 13v5m20-5v5"/></svg>
+      </button>
+      <button id="pause" class="square" aria-label="Пауза">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.2" d="M8 5v14m8-14v14"/></svg>
+      </button>
+    </div>
+
+    <div id="reticle" aria-hidden="true"></div>
+    <div id="targetName"></div>
+    <div id="notice" role="status"></div>
     <div id="joystick" aria-label="Движение"><div id="stick"></div></div>
-    <div class="actions"><button id="jump" class="action" aria-label="Прыжок">↑<small>Прыжок</small></button><button id="mine" class="action" aria-label="Добыть">⛏<small>Добыть</small></button><button id="place" class="action" aria-label="Поставить">＋<small>Поставить</small></button></div>
+    <div class="actions">
+      <button id="jump" class="action" aria-label="Прыжок">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5 12 4l7 6.5M12 4v13M5 20h14"/></svg>
+        <small>Прыжок</small>
+      </button>
+      <button id="mine" class="action" aria-label="Добыть">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 9-9.2 9.3 2.9 2.9L15 12M4.5 3.5c4.8-.9 9.3.5 12.6 3.6 3.5 3.3 4.5 7.7 3.6 12.4-1.2-4.1-3.6-6.1-6.2-8.8C11.6 7.8 9 5.3 4.5 3.5zM15 5.4 17.4 3l3.5 3.5L18.6 9"/></svg>
+        <small>Добыть</small>
+      </button>
+      <button id="place" class="action" aria-label="Поставить">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12v5l-9 5-9-5V7l9-5 3 1.7M3 7l9 5 3-1.7M12 12v10m7-19v6m-3-3h6"/></svg>
+        <small>Поставить</small>
+      </button>
+    </div>
     <div id="hotbar" aria-label="Выбор материала"></div>
-    <div id="tip">Свайп справа — обзор · слева — движение</div>
+    <div id="tip"><span class="touch-tip">Слева движение · Справа обзор</span><span class="desktop-tip">WASD — ходьба · Веди мышью с зажатой кнопкой для обзора</span></div>
   </div>
-  <section id="inventoryPanel" class="screen hidden"><div class="dialog inventory"><div class="dialog-head"><h2>Рюкзак</h2><button id="closeBag" class="square">×</button></div><div id="items"></div><button id="eat">Съесть ягоды</button><p class="muted">Выбирай материал, чтобы строить.</p></div></section>
-  <div id="rotate">Поверни телефон горизонтально</div><div id="error" class="hidden"></div>
-</main><script src="game.js?v=020" defer></script></body></html>
+
+  <section id="inventoryPanel" class="screen hidden" aria-labelledby="bagTitle">
+    <div class="dialog inventory">
+      <div class="dialog-head">
+        <h2 id="bagTitle">Рюкзак</h2>
+        <button id="closeBag" class="square" aria-label="Закрыть рюкзак">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+        </button>
+      </div>
+      <div id="items"></div>
+      <div class="inventory-footer">
+        <p class="muted">Выбери материал для постройки</p>
+        <button id="eat" class="primary">Съесть ягоды</button>
+      </div>
+    </div>
+  </section>
+  <div id="rotate">
+    <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="13" width="34" height="22" rx="4" transform="rotate(-35 24 24)"/><path d="M24 4a20 20 0 0 0-18 11m0-8v8h8M24 44a20 20 0 0 0 18-11m0 8v-8h-8"/></svg>
+    Поверни телефон горизонтально
+  </div>
+  <div id="error" class="hidden" role="alert"></div>
+</main>
+<script src="game.js?v=030" defer></script>
+</body>
+</html>
